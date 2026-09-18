@@ -29,6 +29,7 @@ function renderSales() {
   byId('dailyTotal').textContent = formatMoney(total);
   byId('dailyItems').textContent = items;
   byId('dailyOrders').textContent = list.length;
+  atualizarTotalVendasMes();
 }
 function escapeHtml(value) { const node = document.createElement('span'); node.textContent = value; return node.innerHTML; }
 
@@ -51,4 +52,28 @@ byId('printReport').addEventListener('click', () => {
   byId('printDate').textContent = `Data: ${dateBR(byId('filterDate').value)}`; byId('printTotal').textContent = formatMoney(total); byId('printItems').textContent = items; byId('printOrders').textContent = list.length; byId('printTable').innerHTML = list.map(s => row(s, true)).join('') || '<tr><td colspan="5">Nenhuma venda anotada neste dia.</td></tr>';
   window.print();
 });
-renderProducts(); renderSales();
+
+function atualizarTotalVendasMes() {
+  const vendas = JSON.parse(localStorage.getItem(STORAGE_SALES)) || [];
+  
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = String(hoje.getMonth() + 1).padStart(2, '0');
+  
+  let totalMes = 0;
+
+  vendas.forEach(venda => {
+    if (venda.date && venda.date.startsWith(`${anoAtual}-${mesAtual}`)) {
+      totalMes += Number(venda.value) || 0;
+    }
+  });
+
+  const elementoTotal = document.getElementById('totalVendasMes');
+  if (elementoTotal) {
+    elementoTotal.textContent = totalMes.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+}
+
+renderProducts(); 
+renderSales();
+window.addEventListener('DOMContentLoaded', atualizarTotalVendasMes);
