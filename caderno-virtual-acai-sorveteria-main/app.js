@@ -350,4 +350,16 @@ function escapeHTML(str) {
   return str.replace(/[&<>'"]/g, 
     tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[tag] || tag)
   );
+} const toggleProductBtn = document.getElementById("toggleProductBtn");
+const productDrawer = document.getElementById("productDrawer");
+
+if (toggleProductBtn && productDrawer) {
+  toggleProductBtn.addEventListener("click", () => {
+    const vaiAbrir = productDrawer.hidden;
+    productDrawer.hidden = !vaiAbrir;
+    toggleProductBtn.setAttribute("aria-expanded", String(vaiAbrir));
+    if (vaiAbrir) {
+      setTimeout(() => productName.focus(), 50);
+    }
+  });
 }

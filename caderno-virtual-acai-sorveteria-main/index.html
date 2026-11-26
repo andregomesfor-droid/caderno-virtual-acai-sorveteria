@@ -15,7 +15,68 @@
         <h1>Caderno Virtual</h1>
         <p class="subtitle">Anote cada pedido e feche o dia sem fazer contas no caderno.</p>
       </div>
-      <button class="outline-btn print-hide" id="printReport" type="button">Gerar / imprimir PDF</button>
+
+      <div class="hero-actions print-hide">
+        <section class="panel hero-product-panel" aria-label="Cadastrar produto">
+          <button class="secondary-btn" id="toggleProductBtn" type="button" aria-expanded="false" aria-controls="productDrawer">
+            Cadastrar produto
+          </button>
+
+          <div id="productDrawer" class="product-drawer" hidden>
+            <form class="product-form" id="productForm">
+              <label>Nome do produto
+                <input id="productName" type="text" maxlength="60" placeholder="Ex.: Açaí 500 ml" required>
+              </label>
+              <button class="secondary-btn" type="submit">Adicionar produto</button>
+            </form>
+            <div class="product-list-wrap">
+              <h3>Produtos cadastrados</h3>
+              <ul id="productList" class="product-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel hero-calc-panel" aria-label="Calculadora">
+          <button class="secondary-btn" id="toggleCalcBtn" type="button" aria-expanded="false" aria-controls="calcDrawer">
+            Calculadora
+          </button>
+
+          <div id="calcDrawer" class="calc-drawer" hidden>
+            <div class="calc-display-wrap">
+              <div id="calcExpr" class="calc-expr"></div>
+              <input id="calcDisplay" class="calc-display" type="text" value="0" readonly aria-label="Visor da calculadora">
+            </div>
+
+            <div class="calc-grid">
+              <button type="button" class="calc-btn calc-op" data-calc="clear">C</button>
+              <button type="button" class="calc-btn calc-op" data-calc="back">⌫</button>
+              <button type="button" class="calc-btn calc-op" data-calc="/">÷</button>
+              <button type="button" class="calc-btn calc-op" data-calc="*">×</button>
+
+              <button type="button" class="calc-btn" data-calc="7">7</button>
+              <button type="button" class="calc-btn" data-calc="8">8</button>
+              <button type="button" class="calc-btn" data-calc="9">9</button>
+              <button type="button" class="calc-btn calc-op" data-calc="-">−</button>
+
+              <button type="button" class="calc-btn" data-calc="4">4</button>
+              <button type="button" class="calc-btn" data-calc="5">5</button>
+              <button type="button" class="calc-btn" data-calc="6">6</button>
+              <button type="button" class="calc-btn calc-op" data-calc="+">+</button>
+
+              <button type="button" class="calc-btn" data-calc="1">1</button>
+              <button type="button" class="calc-btn" data-calc="2">2</button>
+              <button type="button" class="calc-btn" data-calc="3">3</button>
+              <button type="button" class="calc-btn calc-eq" data-calc="=">=</button>
+
+              <button type="button" class="calc-btn calc-zero" data-calc="0">0</button>
+              <button type="button" class="calc-btn" data-calc=",">,</button>
+              <button type="button" class="calc-btn calc-use" id="useCalcValueBtn">Usar valor</button>
+            </div>
+          </div>
+        </section>
+
+        <button class="outline-btn print-hide" id="printReport" type="button">Gerar / imprimir PDF</button>
+      </div>
     </header>
 
     <section class="summary" aria-label="Resumo do dia">
@@ -47,36 +108,22 @@
         </form>
       </section>
 
-      <section class="panel product-panel">
-        <div class="panel-title"><h2>Cadastrar produto</h2><p>Os produtos cadastrados aparecem ao anotar pedidos.</p></div>
-        <form class="product-form" id="productForm">
-          <label>Nome do produto
-            <input id="productName" type="text" maxlength="60" placeholder="Ex.: Açaí 500 ml" required>
+      <section class="panel records-panel">
+        <div class="records-head">
+          <div class="panel-title"><h2>Anotações</h2><p>Consulte ou apague uma anotação feita por engano.</p></div>
+          <label class="date-filter">Ver dia
+            <input id="filterDate" type="date">
           </label>
-          <button class="secondary-btn" type="submit">Adicionar produto</button>
-        </form>
-        <div class="product-list-wrap">
-          <h3>Produtos cadastrados</h3>
-          <ul id="productList" class="product-list"></ul>
         </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Produto</th><th>Qtd.</th><th>Valor</th><th>Observação</th><th class="print-hide">Ação</th></tr></thead>
+            <tbody id="salesTable"></tbody>
+          </table>
+        </div>
+        <p id="emptySales" class="empty-message">Ainda não há anotações para este dia.</p>
       </section>
     </div>
-
-    <section class="panel records-panel">
-      <div class="records-head">
-        <div class="panel-title"><h2>Anotações</h2><p>Consulte ou apague uma anotação feita por engano.</p></div>
-        <label class="date-filter">Ver dia
-          <input id="filterDate" type="date">
-        </label>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Data</th><th>Produto</th><th>Qtd.</th><th>Valor</th><th>Observação</th><th class="print-hide">Ação</th></tr></thead>
-          <tbody id="salesTable"></tbody>
-        </table>
-      </div>
-      <p id="emptySales" class="empty-message">Ainda não há anotações para este dia.</p>
-    </section>
   </main>
 
   <section id="printArea" class="print-report" aria-hidden="true">
