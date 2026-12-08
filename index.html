@@ -15,7 +15,7 @@
         <h1>Caderno Virtual</h1>
         <p class="subtitle">Anote cada pedido e feche o dia sem fazer contas no caderno.</p>
       </div>
-      <button class="outline-btn print-hide" id="printReport" type="button">Gerar / imprimir PDF</button>
+      <button class="outline-btn print-hide" id="printReport" type="button">Exportar PDF</button>
     </header>
 
     <section class="summary" aria-label="Resumo do dia">
@@ -96,7 +96,7 @@
     </table>
     <footer>Relatório gerado pelo Caderno Virtual.</footer>
   </section>
- <div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <!-- Coloque o card do total aqui -->
   <div class="card-resumo">
@@ -104,5 +104,7 @@
     <p id="totalVendasMes">R$ 0,00</p>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="app.js"></script>
 </body>
+</html>

@@ -1,6 +1,36 @@
 const STORAGE_PRODUCTS = 'caderno_acai_produtos_v1';
 const STORAGE_SALES = 'caderno_acai_vendas_v1';
-let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || '[]');
+
+const DEFAULT_PRODUCTS = [
+  'Picolé cobertura',
+  'Picolé no palito',
+  'Picolé popular',
+  'Moreninha',
+  'Cascão trufado',
+  'Marujinho',
+  'Pinta-língua',
+  'Sorvete cascão',
+  'Casquinha',
+  'Açaí',
+  'Cestinha',
+  'Sorvete na bola',
+  'Pirulito Pop',
+  'Pote 1 litro',
+  'Pote 500 ml',
+  'Pote 200 ml',
+  'Sundae',
+  'Sorvete no peso'
+];
+
+const savedProducts = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS));
+let products = Array.isArray(savedProducts) && savedProducts.length > 0
+  ? savedProducts
+  : [...DEFAULT_PRODUCTS];
+
+if (!Array.isArray(savedProducts) || savedProducts.length === 0) {
+  localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+}
+
 let sales = JSON.parse(localStorage.getItem(STORAGE_SALES) || '[]');
 
 const byId = id => document.getElementById(id);
